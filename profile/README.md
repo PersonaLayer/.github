@@ -2,7 +2,7 @@
 
 PersonaLayer is an open-source framework that uses large language models (LLMs) to adapt live web interfaces to users' perceptual, motor, cognitive, behavioral, and situational needs. It is part of the doctoral research of Emirhan Aksu (Hanyang University, 2026).
 
-> To cite PersonaLayer, please use the dissertation (see **Citation** below).
+> To cite PersonaLayer, please use the [dissertation](https://hanyang.dcollection.net/srch/srchDetail/200001007231?localeParam=en) (see **Citation** below).
 
 ## Components
 
@@ -64,7 +64,8 @@ The benchmark results are in the [PL_WebEval repository](https://github.com/Pers
   author = {Aksu, Emirhan},
   title  = {The Use of Artificial Intelligence in Web Interface Evaluation and Adaptation for Personalized Web Experiences},
   school = {Hanyang University},
-  year   = {2026}
+  year   = {2026},
+  url    = {https://hanyang.dcollection.net/srch/srchDetail/200001007231}
 }
 ```
 
