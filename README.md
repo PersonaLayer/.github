@@ -22,33 +22,40 @@ PL_WebAssist/
 **Install:** open `chrome://extensions`, turn on *Developer mode*, click *Load unpacked*, select the `PL_WebAssist` folder, then enter your OpenRouter API key in the side panel.
 
 ### 2. PL_WebEval (benchmarking tool)
-A Python and Playwright tool that runs persona-based adaptations on live websites in headless Chromium, captures baseline and adapted screenshots, and records the model's self-assessed scores (accessibility, text readability, visual complexity) as CSV files for analysis.
+A Python tool that runs persona-based adaptations on live websites through a bundled Playwright MCP browser server, captures baseline and adapted screenshots, and records the model's self-assessed scores (accessibility, text readability, visual complexity) as CSV files for analysis. Installation and options are in the [PL_WebEval README](https://github.com/PersonaLayer/PL_WebEval#installation).
 
 ```bash
+git clone https://github.com/PersonaLayer/PL_WebEval.git
 cd PL_WebEval
 pip install -e .
-export OPENROUTER_API_KEY="..."   # your own key; never commit it
-python run_evaluation.py --testcases data/test_cases.csv
+pip install mcp
+pl-webeval-setup-mcp
+cp .env.example .env      # then put your own OpenRouter key in .env; never commit it
+python run_evaluation.py --testcases data/test_cases.csv --output results/my_run
 ```
 
 ## The 45 UX personas (8 categories)
 
 | Category | Personas | Examples |
 |---|---|---|
-| Visual Accessibility | 5 | Low Vision, Color Blindness, Photophobia |
-| Motor & Navigation | 4 | Reduced Dexterity, Keyboard-Only User |
-| Cognitive & Neurodivergent | 10 | ADHD, Dyslexia, High Cognitive Load Sensitivity |
-| Personalization-Oriented | 8 | Minimalist, Power User, Offline-Slow Internet Mode |
-| Behavioral & Emotional | 13 | Anxious User, Impatient User, Explorer |
-| Hearing & Media | 2 | Visual Notifications, Captions & Transcripts |
-| General Safety | 2 | No Autoplay, Seizure-Safe Mode |
+| Visual Accessibility | 5 | Low Vision, Color Blindness, Photophobia (Light Sensitivity) |
+| Motor & Navigation Support | 4 | Reduced Dexterity, Keyboard-Only Navigator |
+| Cognitive & Neurodivergent UX | 10 | Neurodivergent (Autism, ADHD), Reading Disorders (Dyslexia), High Cognitive Load Sensitivity |
+| Personalization-Oriented Personas | 8 | Minimalist UX Seeker, Power User, Offline-Slow Internet Mode |
+| Behavioral & Emotional UX | 13 | Anxious User, Impatient User, Curious Explorer |
+| Hearing & Media Accessibility | 2 | Visual Notifications, Captions & Transcripts |
+| General Safety | 2 | No Autoplay Media, Seizure-Safe Mode |
 | Input Style | 1 | Voice-Only User |
 
 The taxonomy combines LLM-generated personas with personas derived from WCAG 2.2 accessibility needs.
 
 ## Study
 
-In the study reported in the dissertation, PL_WebEval ran **270 adaptation scenarios** (45 personas × 2 Korean e-commerce websites × 3 models: Llama-4-Maverick, Gemini-2.5-Flash, Claude-Sonnet-4) in November 2025, and six UX/UI experts rated the adapted pages blind to the model. The study data are available from the authors on reasonable request.
+In the study reported in the dissertation, PL_WebEval ran **270 adaptation scenarios** (45 personas × 2 Korean e-commerce websites × 3 models: Llama-4-Maverick, Gemini-2.5-Flash, Claude-Sonnet-4) in November 2025, and six UX/UI experts gave 1,620 ratings of the adapted pages, blind to the model.
+
+The main finding: the models' **self-assessed scores did not track the expert ratings**. The model reporting the largest self-assessed improvements received the lowest expert ratings, and persona identity explained more variance in expert ratings than model choice. Automated self-scoring should therefore complement, not replace, human evaluation.
+
+The benchmark results are in the [PL_WebEval repository](https://github.com/PersonaLayer/PL_WebEval/tree/main/study_data); the expert ratings are available from the authors on reasonable request.
 
 ## Citation
 
