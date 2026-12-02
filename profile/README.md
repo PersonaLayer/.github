@@ -4,6 +4,8 @@ PersonaLayer is an open-source framework that uses large language models (LLMs) 
 
 > To cite PersonaLayer, please use the [dissertation](https://hanyang.dcollection.net/srch/srchDetail/200001007231?localeParam=en) (see **Citation** below).
 
+Website: [personalayer.org](https://personalayer.org/)
+
 ## Components
 
 ### 1. PL_WebAssist (Chrome extension)
